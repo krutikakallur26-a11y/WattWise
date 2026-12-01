@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WattWise | Home Energy Insights</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-icon">⚡</div><div><strong>WattWise</strong><span>HOME ENERGY</span></div></div>
+  <div class="nav-label">WORKSPACE</div>
+  <a class="nav active" href="#dashboard"><span>▦</span> Dashboard</a>
+  <a class="nav" href="#calculator"><span>⌁</span> Usage calculator</a>
+  <a class="nav" href="#insights"><span>✦</span> Energy insights</a>
+  <div class="sidebar-bottom"><div class="eco-card"><div class="eco-emoji">🌿</div><strong>Every watt counts.</strong><p>Understand your home's energy habits and make small changes that add up.</p></div><small>STUDENT ML PROJECT · 2026</small></div>
+</aside>
+<main>
+<header class="header"><div><div class="kicker">HOME ENERGY OVERVIEW</div><h1>Energy dashboard</h1><p class="sub">Estimate your electricity use using your everyday routine.</p></div><div class="header-right"><div class="today"><span class="today-dot"></span> DEMO CALCULATOR</div><div class="avatar">W</div></div></header>
+<section class="welcome" id="dashboard">
+ <div class="welcome-text"><div class="tag"><span>✦</span> SMART ESTIMATE</div><h2>Make your energy<br>use <em>easy to understand.</em></h2><p>Tell us how you use common home appliances. WattWise estimates daily and monthly consumption, cost, and where your energy goes.</p><a href="#calculator" class="white-btn">Calculate my usage <span>→</span></a></div>
+ <div class="welcome-visual"><div class="sun">☀</div><div class="circle c1"></div><div class="circle c2"></div><div class="home-illustration"><div class="roof"></div><div class="house-body"><div class="win win-a"><i></i></div><div class="win win-b"><i></i></div><div class="door"></div></div><div class="plant">♣</div></div><div class="spark s1">✧</div><div class="spark s2">✦</div></div>
+</section>
+<section class="metrics">
+<div class="metric"><div class="metric-top"><span>Estimated daily use</span><div class="m-icon violet">⚡</div></div><div class="metric-value" id="dailyMetric">— <small>kWh</small></div><div class="metric-note">Your average day</div></div>
+<div class="metric"><div class="metric-top"><span>Estimated monthly use</span><div class="m-icon blue">▤</div></div><div class="metric-value" id="monthMetric">— <small>kWh</small></div><div class="metric-note">Based on 30 days</div></div>
+<div class="metric"><div class="metric-top"><span>Estimated monthly bill</span><div class="m-icon orange">₹</div></div><div class="metric-value" id="billMetric">₹—</div><div class="metric-note">At your electricity rate</div></div>
+<div class="metric"><div class="metric-top"><span>Potential monthly savings</span><div class="m-icon green">↘</div></div><div class="metric-value" id="saveMetric">₹—</div><div class="metric-note">If usage falls by 10%</div></div>
+</section>
+<section class="main-grid" id="calculator">
+<div class="card calculator"><div class="card-head"><div><div class="kicker">YOUR DAILY ROUTINE</div><h3>Appliance usage</h3><p class="card-sub">Change the values to match a typical day at home.</p></div><span class="small-pill">Editable inputs</span></div>
+<div class="inputs">
+<div class="input-row"><div class="appliance"><div class="ap-emoji ac">❄</div><div><b>Air conditioner</b><small>Approx. 1.5 kW while running</small></div></div><div class="fields"><label>Units<input id="acCount" type="number" min="0" max="10" value="1"></label><label>Hours/day<input id="acHours" type="number" min="0" max="24" step=".5" value="6"></label></div></div>
+<div class="input-row"><div class="appliance"><div class="ap-emoji fan">✦</div><div><b>Ceiling / table fans</b><small>Approx. 75 W per fan</small></div></div><div class="fields"><label>Units<input id="fanCount" type="number" min="0" max="30" value="3"></label><label>Hours/day<input id="fanHours" type="number" min="0" max="24" step=".5" value="10"></label></div></div>
+<div class="input-row"><div class="appliance"><div class="ap-emoji light">☼</div><div><b>LED lights</b><small>Approx. 10 W per bulb</small></div></div><div class="fields"><label>Units<input id="lightCount" type="number" min="0" max="50" value="8"></label><label>Hours/day<input id="lightHours" type="number" min="0" max="24" step=".5" value="5"></label></div></div>
+<div class="input-row"><div class="appliance"><div class="ap-emoji fridge">▣</div><div><b>Refrigerator</b><small>Estimated average 1.2 kWh/day</small></div></div><div class="fields"><label>Units<input id="fridgeCount" type="number" min="0" max="5" value="1"></label><label>Daily use<input id="fridgeUse" type="number" min="0" max="3" step=".1" value="1.2"></label></div></div>
+<div class="input-row"><div class="appliance"><div class="ap-emoji tv">▭</div><div><b>TV / computer</b><small>Approx. 120 W combined</small></div></div><div class="fields"><label>Units<input id="screenCount" type="number" min="0" max="20" value="2"></label><label>Hours/day<input id="screenHours" type="number" min="0" max="24" step=".5" value="4"></label></div></div>
+<div class="input-row"><div class="appliance"><div class="ap-emoji other">＋</div><div><b>Other appliances</b><small>Washing machine, microwave, etc.</small></div></div><div class="fields"><label>Daily energy<input id="otherKwh" type="number" min="0" max="50" step=".1" value="1.5"></label><label>Household<input id="people" type="number" min="1" max="20" value="4"></label></div></div>
+</div>
+<div class="rate-row"><div><b>Electricity tariff</b><small>Enter your approximate cost per unit</small></div><label class="rate-input">₹ <input id="rate" type="number" min="1" max="100" step=".1" value="8"> <span>/ kWh</span></label></div>
+<button class="calculate" id="calculate">⚡ Update my estimate</button><div class="disclaimer">Estimates use typical appliance power ratings. Actual usage varies by model, setting, and usage pattern.</div>
+</div>
+<div class="card results"><div class="card-head"><div><div class="kicker">YOUR ESTIMATE</div><h3>Energy summary</h3><p class="card-sub">A simple breakdown of your daily household usage.</p></div><span class="live-pill"><i></i> UPDATED</span></div>
+<div class="total"><div><span class="total-label">Estimated energy per day</span><div class="big-number" id="dailyTotal">— <small>kWh</small></div><span class="total-caption" id="perPerson">— per person / day</span></div><div class="gauge"><div class="gauge-center"><span>⚡</span><b id="level">—</b><small>daily level</small></div></div></div>
+<div class="estimate-strip"><div><span>30-day consumption</span><b id="monthlyKwh">— kWh</b></div><div><span>30-day bill estimate</span><b id="monthlyBill">₹—</b></div></div>
+<div class="chart-head"><b>Daily energy by appliance</b><span>kWh/day</span></div><div id="breakdown" class="breakdown"></div>
+<div class="tip-box"><div class="tip-icon">💡</div><div><b id="tipTitle">Energy-saving suggestion</b><p id="tipText">Change appliance usage to see a personalized suggestion.</p></div></div>
+</div>
+</section>
+<section class="card insights" id="insights"><div class="card-head"><div><div class="kicker">LEARN FROM YOUR RESULTS</div><h3>Simple energy insights</h3></div><span class="small-pill">Practical tips</span></div><div class="insight-grid">
+<div class="insight-item"><div class="insight-icon lavender">❄</div><b>Cooling uses a lot</b><p>ACs can be one of the largest household loads. Try 24–26°C and use a fan to circulate cool air.</p></div>
+<div class="insight-item"><div class="insight-icon mint">☼</div><b>Switch to LEDs</b><p>LED bulbs generally use much less electricity than traditional bulbs for similar brightness.</p></div>
+<div class="insight-item"><div class="insight-icon peach">⌁</div><b>Standby still matters</b><p>Turn off devices when not needed. Some electronics continue using a small amount of power in standby.</p></div>
+<div class="insight-item"><div class="insight-icon sky">▤</div><b>Check your actual bill</b><p>Compare this estimate with your meter or electricity bill to improve your household assumptions.</p></div>
+</div><div class="model-explainer"><div class="model-badge">ML</div><div><b>How this project estimates consumption</b><p>This student project uses a transparent appliance-energy calculation and a Linear Regression model trained on simulated household examples to estimate usage patterns. Appliance calculations make the result easy to trace and understand.</p></div></div></section>
+<footer><span>WattWise · Smart Electricity Consumption Predictor</span><span>Educational project · No data is sent to a server</span></footer>
+</main></div><script src="script.js"></script></body></html>
